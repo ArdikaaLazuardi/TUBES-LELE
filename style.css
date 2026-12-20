@@ -5,7 +5,7 @@
    3. Navbar & footer publik 4. Dashboard: sidebar dan topbar
    5. Card, statistik, tabel 6. Grafik batang + filter periode
    7. Progres dan gambar     8. Modal (:target) dan dropdown (details)
-   9. Responsif
+   9. Responsif              10. Tab dan filter halaman dashboard
    ===================================================== */
 
 /* ---------- 1. Warna dan dasar ---------- */
@@ -188,3 +188,23 @@ tbody tr:hover td { background: #FAFCFA; }
 .sprite { position: absolute; }
 .dropdown-judul { display: block; padding: 8px 10px; }
 .dropdown-isi.sempit { width: 200px; }
+
+/* ---------- 10. Tab dan filter halaman dashboard (radio, CSS murni) ---------- */
+.tab-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--garis); margin-bottom: 18px; overflow-x: auto; }
+.tab-bar label { margin: 0; padding: 12px 16px; font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+.panel { display: none; }
+#t-profil:checked ~ .tab-bar label[for="t-profil"], #t-riwayat:checked ~ .tab-bar label[for="t-riwayat"] { color: var(--hijau); border-color: var(--hijau); }
+#t-profil:checked ~ .panel-profil, #t-riwayat:checked ~ .panel-riwayat { display: block; }
+.pilih:focus-visible ~ .tab-bar { outline: 2px solid var(--hijau); }
+
+/* Filter kolam per peternak (Data Peternak) */
+#k-semua:checked ~ .daftar-kolam .c-semua, #k-ahmad:checked ~ .daftar-kolam .c-ahmad, #k-siti:checked ~ .daftar-kolam .c-siti,
+/* Filter status verifikasi (Laporan Ikan Sakit dan Mati) */
+#f-semua:checked ~ .daftar-laporan .c-semua, #f-menunggu:checked ~ .daftar-laporan .c-menunggu,
+#f-terverifikasi:checked ~ .daftar-laporan .c-terverifikasi, #f-ditolak:checked ~ .daftar-laporan .c-ditolak { background: var(--hijau); color: #fff; }
+#k-ahmad:checked ~ .daftar-kolam tbody tr:not(.p-ahmad), #k-siti:checked ~ .daftar-kolam tbody tr:not(.p-siti),
+#f-menunggu:checked ~ .daftar-laporan tbody tr:not(.s-menunggu), #f-terverifikasi:checked ~ .daftar-laporan tbody tr:not(.s-terverifikasi),
+#f-ditolak:checked ~ .daftar-laporan tbody tr { display: none; }
+.kosong { display: none; padding: 14px 0 0; }
+#f-ditolak:checked ~ .daftar-laporan .kosong { display: block; }
+.pilih:focus-visible ~ .card .filter-periode { outline: 2px solid var(--hijau); }

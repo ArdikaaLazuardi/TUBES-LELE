@@ -188,3 +188,9 @@ tbody tr:hover td { background: #FAFCFA; }
 .sprite { position: absolute; }
 .dropdown-judul { display: block; padding: 8px 10px; }
 .dropdown-isi.sempit { width: 200px; }
+
+/* Tab (radio button + CSS): dipakai di halaman Kesehatan & Kematian Ikan */
+.tab-isi { display: none; }
+#tab-sakit:checked ~ .isi-sakit, #tab-mati:checked ~ .isi-mati { display: block; }
+#tab-sakit:checked ~ .tab-judul label[for="tab-sakit"], #tab-mati:checked ~ .tab-judul label[for="tab-mati"] { color: var(--hijau); border-color: var(--hijau); }
+#tab-sakit:focus-visible ~ .tab-judul label[for="tab-sakit"], #tab-mati:focus-visible ~ .tab-judul label[for="tab-mati"] { outline: 2px solid var(--hijau); }

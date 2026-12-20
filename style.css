@@ -6,6 +6,7 @@
    5. Card, statistik, tabel 6. Grafik batang + filter periode
    7. Progres dan gambar     8. Modal (:target) dan dropdown (details)
    9. Responsif              10. Tab dan filter halaman dashboard
+   11. Navigasi atas (role Ketua Komunitas)
    ===================================================== */
 
 /* ---------- 1. Warna dan dasar ---------- */
@@ -208,3 +209,22 @@ tbody tr:hover td { background: #FAFCFA; }
 .kosong { display: none; padding: 14px 0 0; }
 #f-ditolak:checked ~ .daftar-laporan .kosong { display: block; }
 .pilih:focus-visible ~ .card .filter-periode { outline: 2px solid var(--hijau); }
+
+/* ---------- 11. Navigasi atas (role Ketua Komunitas) ---------- */
+.topnav { display: flex; align-items: center; gap: 16px; padding: 10px 28px; border-bottom: 1px solid var(--garis); position: sticky; top: 0; background: #fff; z-index: 20; }
+.menu-atas { display: flex; gap: 2px; flex: 1; min-width: 0; }
+.menu-atas a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; color: var(--teks-abu); font-size: 13px; white-space: nowrap; }
+.menu-atas a:hover { background: var(--hijau-muda); }
+.menu-atas a.aktif { background: var(--hijau); color: #fff; font-weight: 600; }
+.topnav .cari { width: 170px; flex: none; }
+.konten-penuh { margin: 0 auto; }
+@media (max-width: 1150px) {
+  .topnav { flex-wrap: wrap; gap: 12px; padding: 10px 14px; }
+  .topnav .tombol-menu { display: grid; }
+  .topnav .logo { margin-right: auto; }
+  .topnav .cari { width: 160px; }
+  /* Menu turun sebagai panel di bawah bar saat tombol menu dicentang */
+  .menu-atas { display: none; order: 10; flex: 1 0 100%; flex-direction: column; }
+  #buka-menu:checked ~ .topnav .menu-atas { display: flex; }
+}
+@media (max-width: 600px) { .topnav .cari { display: none; } }

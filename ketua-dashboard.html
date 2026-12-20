@@ -12,30 +12,23 @@
 <!-- Tombol menu untuk layar kecil (checkbox) -->
 <input type="checkbox" id="buka-menu">
 
-<div class="dashboard">
-  <!-- Sidebar Ketua Komunitas -->
-  <aside class="sidebar">
-    <a class="logo" href="index.html"><svg class="ikon"><use href="#i-fish"/></svg>Sobat-Lele</a>
-    <nav><a href="ketua-dashboard.html" class="aktif"><svg class="ikon"><use href="#i-home"/></svg><span>Dashboard</span></a><a href="ketua-data-peternak.html"><svg class="ikon"><use href="#i-users"/></svg><span>Data Peternak</span></a><a href="ketua-monitoring.html"><svg class="ikon"><use href="#i-chart"/></svg><span>Monitoring Produktivitas</span></a><a href="ketua-laporan-sakit-mati.html"><svg class="ikon"><use href="#i-file"/></svg><span>Laporan Ikan Sakit dan Mati</span></a><a href="ketua-profil.html"><svg class="ikon"><use href="#i-user"/></svg><span>Profil</span></a></nav>
-  </aside>
-
-  <div>
-    <!-- Topbar: pencarian, notifikasi, profil -->
-    <header class="topbar">
-      <label class="tombol-menu" for="buka-menu" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></label>
-      <input class="cari" type="search" placeholder="Cari..." aria-label="Cari">
-      <div class="spasi"></div>
-      <details class="dropdown">
+<!-- Navigasi atas Ketua Komunitas: menu, pencarian, notifikasi, profil -->
+<header class="topnav">
+  <label class="tombol-menu" for="buka-menu" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></label>
+  <a class="logo" href="index.html"><svg class="ikon"><use href="#i-fish"/></svg>Sobat-Lele</a>
+  <nav class="menu-atas"><a href="ketua-dashboard.html" class="aktif"><svg class="ikon"><use href="#i-home"/></svg><span>Dashboard</span></a><a href="ketua-data-peternak.html"><svg class="ikon"><use href="#i-users"/></svg><span>Data Peternak</span></a><a href="ketua-monitoring.html"><svg class="ikon"><use href="#i-chart"/></svg><span>Monitoring Produktivitas</span></a><a href="ketua-laporan-sakit-mati.html"><svg class="ikon"><use href="#i-file"/></svg><span>Laporan Ikan Sakit dan Mati</span></a><a href="ketua-profil.html"><svg class="ikon"><use href="#i-user"/></svg><span>Profil</span></a></nav>
+  <input class="cari" type="search" placeholder="Cari..." aria-label="Cari">
+  <details class="dropdown">
         <summary aria-label="Notifikasi"><svg class="ikon"><use href="#i-bell"/></svg><span class="titik">2</span></summary>
         <div class="dropdown-isi"><b class="dropdown-judul">Notifikasi</b><div>2 laporan menunggu verifikasi<small>Hari ini</small></div><div>Pak Ahmad mengirim laporan ikan sakit Kolam B1<small>Kemarin</small></div></div>
       </details>
-      <details class="dropdown profil">
+  <details class="dropdown profil">
         <summary><span class="avatar">Y</span>Pak Yusuf</summary>
         <div class="dropdown-isi sempit"><div class="abu">Ketua Komunitas</div><a href="ketua-profil.html">Profil</a><a href="login.html">Keluar</a></div>
       </details>
-    </header>
+</header>
 
-    <main class="konten">
+<main class="konten konten-penuh">
 <div class="banner"><img src="images/ikan.jpg" alt="Kolam budidaya lele komunitas"><div class="banner-teks"><h1>Selamat Datang, Pak Yusuf</h1><p>Ringkasan komunitas Lele Makmur. Anda hanya melihat data komunitas Anda.</p></div></div><div class="statistik"><div class="kartu"><span>Total Peternak</span><b>2</b><small></small></div><div class="kartu"><span>Kolam Aktif</span><b>6</b><small></small></div><div class="kartu"><span>Populasi Ikan</span><b>79.260</b><small>ekor</small></div><div class="kartu"><span>Ikan Sakit</span><b>940</b><small>dari laporan</small></div><div class="kartu"><span>Ikan Mati</span><b>370</b><small>dari laporan</small></div><div class="kartu"><span>Estimasi Panen</span><b>8.807 kg</b><small>perkiraan</small></div></div><div class="dua-kolom"><div class="card grafik">
 <input type="radio" class="pilih pilih-harian" name="k-produktivitas" id="k-produktivitas-harian"><input type="radio" class="pilih pilih-mingguan" name="k-produktivitas" id="k-produktivitas-mingguan"><input type="radio" class="pilih pilih-bulanan" name="k-produktivitas" id="k-produktivitas-bulanan" checked>
 <div class="grafik-atas"><h3>Produktivitas budidaya</h3><div class="filter-periode"><label class="l-harian" for="k-produktivitas-harian">Harian</label><label class="l-mingguan" for="k-produktivitas-mingguan">Mingguan</label><label class="l-bulanan" for="k-produktivitas-bulanan">Bulanan</label></div></div>
@@ -56,8 +49,6 @@
 <tr><td>10 Des 2026</td><td>Bu Siti</td><td>Kolam C2</td><td>Mati</td><td>120</td><td>Suhu ekstrem</td><td><span class="badge ok">Terverifikasi</span></td></tr>
 </tbody></table></div></div>
     </main>
-  </div>
-</div>
 
 </body>
 </html>

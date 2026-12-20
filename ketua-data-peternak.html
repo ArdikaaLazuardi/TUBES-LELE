@@ -12,30 +12,23 @@
 <!-- Tombol menu untuk layar kecil (checkbox) -->
 <input type="checkbox" id="buka-menu">
 
-<div class="dashboard">
-  <!-- Sidebar Ketua Komunitas -->
-  <aside class="sidebar">
-    <a class="logo" href="index.html"><svg class="ikon"><use href="#i-fish"/></svg>Sobat-Lele</a>
-    <nav><a href="ketua-dashboard.html"><svg class="ikon"><use href="#i-home"/></svg><span>Dashboard</span></a><a href="ketua-data-peternak.html" class="aktif"><svg class="ikon"><use href="#i-users"/></svg><span>Data Peternak</span></a><a href="ketua-monitoring.html"><svg class="ikon"><use href="#i-chart"/></svg><span>Monitoring Produktivitas</span></a><a href="ketua-laporan-sakit-mati.html"><svg class="ikon"><use href="#i-file"/></svg><span>Laporan Ikan Sakit dan Mati</span></a><a href="ketua-profil.html"><svg class="ikon"><use href="#i-user"/></svg><span>Profil</span></a></nav>
-  </aside>
-
-  <div>
-    <!-- Topbar: pencarian, notifikasi, profil -->
-    <header class="topbar">
-      <label class="tombol-menu" for="buka-menu" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></label>
-      <input class="cari" type="search" placeholder="Cari..." aria-label="Cari">
-      <div class="spasi"></div>
-      <details class="dropdown">
+<!-- Navigasi atas Ketua Komunitas: menu, pencarian, notifikasi, profil -->
+<header class="topnav">
+  <label class="tombol-menu" for="buka-menu" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></label>
+  <a class="logo" href="index.html"><svg class="ikon"><use href="#i-fish"/></svg>Sobat-Lele</a>
+  <nav class="menu-atas"><a href="ketua-dashboard.html"><svg class="ikon"><use href="#i-home"/></svg><span>Dashboard</span></a><a href="ketua-data-peternak.html" class="aktif"><svg class="ikon"><use href="#i-users"/></svg><span>Data Peternak</span></a><a href="ketua-monitoring.html"><svg class="ikon"><use href="#i-chart"/></svg><span>Monitoring Produktivitas</span></a><a href="ketua-laporan-sakit-mati.html"><svg class="ikon"><use href="#i-file"/></svg><span>Laporan Ikan Sakit dan Mati</span></a><a href="ketua-profil.html"><svg class="ikon"><use href="#i-user"/></svg><span>Profil</span></a></nav>
+  <input class="cari" type="search" placeholder="Cari..." aria-label="Cari">
+  <details class="dropdown">
         <summary aria-label="Notifikasi"><svg class="ikon"><use href="#i-bell"/></svg><span class="titik">2</span></summary>
         <div class="dropdown-isi"><b class="dropdown-judul">Notifikasi</b><div>2 laporan menunggu verifikasi<small>Hari ini</small></div><div>Pak Ahmad mengirim laporan ikan sakit Kolam B1<small>Kemarin</small></div></div>
       </details>
-      <details class="dropdown profil">
+  <details class="dropdown profil">
         <summary><span class="avatar">Y</span>Pak Yusuf</summary>
         <div class="dropdown-isi sempit"><div class="abu">Ketua Komunitas</div><a href="ketua-profil.html">Profil</a><a href="login.html">Keluar</a></div>
       </details>
-    </header>
+</header>
 
-    <main class="konten">
+<main class="konten konten-penuh">
       <div class="judul-halaman"><div><h1>Data Peternak</h1><p class="remah">Komunitas Lele Makmur · peternak beserta data kolamnya</p></div></div>
 
       <div class="statistik">
@@ -77,8 +70,6 @@
         </table></div>
       </div>
     </main>
-  </div>
-</div>
 
 </body>
 </html>

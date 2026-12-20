@@ -7,6 +7,7 @@
    7. Progres dan gambar     8. Modal (:target) dan dropdown (details)
    9. Responsif              10. Tab dan filter halaman dashboard
    11. Navbar role Ketua Komunitas
+   12. Halaman role Masyarakat
    ===================================================== */
 
 /* ---------- 1. Warna dan dasar ---------- */
@@ -226,4 +227,21 @@ tbody tr:hover td { background: #FAFCFA; }
   #buka-menu:checked ~ .navbar-ketua nav { display: flex; }
   .navbar-ketua nav a { padding: 10px 12px; border-radius: 10px; }
   .navbar-ketua nav a:hover { background: var(--hijau-muda); }
+}
+
+/* ---------- 12. Halaman role Masyarakat ---------- */
+/* Memakai gaya .navbar halaman publik (bagian 3); di sini hanya penyesuaian tata letak.
+   Semua aturan dibatasi dengan .halaman-masy supaya halaman role lain tidak terpengaruh. */
+.halaman-masy { display: flex; flex-direction: column; min-height: 100vh; }
+.halaman-masy .navbar nav { flex: 1; }
+.halaman-masy .navbar nav a { white-space: nowrap; }
+.aksi-navbar { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.halaman-masy main { flex: 1; width: 100%; max-width: 1300px; margin: 0 auto; padding: 24px 6%; }
+.halaman-masy .footer { margin-top: 0; }
+.halaman-masy .baris-info:last-child { border-bottom: 0; }
+.halaman-masy .badge { margin-right: 6px; }
+@media (max-width: 900px) {
+  /* Bagian 9 menyembunyikan menu navbar di layar kecil; di halaman Masyarakat menu tetap tampil */
+  .halaman-masy .navbar { flex-wrap: wrap; gap: 10px 16px; }
+  .halaman-masy .navbar nav { display: flex; order: 3; flex-basis: 100%; gap: 18px; overflow-x: auto; padding-bottom: 4px; }
 }

@@ -6,25 +6,40 @@
   <title>Dashboard Masyarakat · Sobat-Lele</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- Gaya khusus halaman ini (tidak mengubah style.css / halaman lain) -->
+  <style>
+    .halaman-masy { display: flex; flex-direction: column; min-height: 100vh; }
+    .halaman-masy .navbar nav a { white-space: nowrap; }
+    .halaman-masy .navbar nav { flex: 1; }
+    .aksi-navbar { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .halaman-masy main { flex: 1; width: 100%; max-width: 1300px; margin: 0 auto; padding: 24px 6%; }
+    .halaman-masy .footer { margin-top: 0; }
+    .halaman-masy .baris-info:last-child { border-bottom: 0; }
+    .halaman-masy .badge { margin-right: 6px; }
+    html { scroll-behavior: smooth; }
+    .halaman-masy section { scroll-margin-top: 80px; margin-bottom: 40px; }
+    .halaman-masy section:last-child { margin-bottom: 0; }
+    .judul-halaman h2 { font-size: 24px; }
+    .avatar-besar { width: 64px; height: 64px; font-size: 24px; }
+    .profil-atas { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .daftar-data { display: grid; grid-template-columns: 140px 1fr; gap: 10px 14px; margin: 0; }
+    .daftar-data dt { color: var(--teks-abu); }
+    .daftar-data dd { margin: 0; font-weight: 600; }
+    @media (max-width: 900px) {
+      .halaman-masy .navbar { flex-wrap: wrap; gap: 10px 16px; }
+      .halaman-masy .navbar nav { display: flex; order: 3; flex-basis: 100%; gap: 18px; overflow-x: auto; padding-bottom: 4px; }
+    }
+  </style>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 12l3 3 5-6"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></symbol><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c3-5 9-5 13 0-4 5-10 5-13 0zM2 7l4.5 5L2 17M16 12h.01"/></symbol><symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V8M12 8c-3 0-5-2-5-5 3 0 5 2 5 5zM12 8c3 0 5-2 5-5-3 0-5 2-5 5zM12 14c-3 0-5-2-5-5M12 14c3 0 5-2 5-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 20h20zM12 10v4M12 17h.01"/></symbol><symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V3a2 2 0 0 0-4 0v11.8a4 4 0 1 0 4 0z"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v9"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V21h16"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v2l13 5V6zM16 9a3 3 0 0 1 0 6M6 14l1 6h3l-1-5"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9zM16 3a9 9 0 0 1 5 5h-5z"/></symbol></svg>
-<!-- Tombol menu untuk layar kecil (checkbox) -->
-<input type="checkbox" id="buka-menu">
+<div class="halaman-masy">
 
-<div class="dashboard">
-  <!-- Sidebar Masyarakat -->
-  <aside class="sidebar">
+  <!-- Navbar atas Masyarakat: Dashboard, Informasi Wilayah, Edukasi, Profil & Akun -->
+  <header class="navbar">
     <a class="logo" href="index.html"><svg class="ikon"><use href="#i-fish"/></svg>Sobat-Lele</a>
-    <nav><a href="masyarakat-dashboard.html" class=aktif><svg class="ikon"><use href="#i-home"/></svg><span>Dashboard</span></a><a href="masyarakat-wilayah.html"><svg class="ikon"><use href="#i-pin"/></svg><span>Informasi Wilayah</span></a><a href="masyarakat-panen.html"><svg class="ikon"><use href="#i-package"/></svg><span>Hasil Panen Tersedia</span></a><a href="masyarakat-peternak.html"><svg class="ikon"><use href="#i-users"/></svg><span>Peternak Lokal</span></a><a href="masyarakat-edukasi.html"><svg class="ikon"><use href="#i-book"/></svg><span>Edukasi</span></a><a href="masyarakat-pengumuman.html"><svg class="ikon"><use href="#i-mega"/></svg><span>Pengumuman & Bantuan</span></a><a href="masyarakat-pengaduan.html"><svg class="ikon"><use href="#i-msg"/></svg><span>Pengaduan</span></a><a href="masyarakat-profil.html"><svg class="ikon"><use href="#i-user"/></svg><span>Profil & Akun</span></a></nav>
-  </aside>
-
-  <div>
-    <!-- Topbar: pencarian, notifikasi, profil -->
-    <header class="topbar">
-      <label class="tombol-menu" for="buka-menu" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></label>
-      <input class="cari" type="search" placeholder="Cari..." aria-label="Cari">
-      <div class="spasi"></div>
+    <nav><a href="#dashboard" class=aktif>Dashboard</a><a href="#wilayah">Informasi Wilayah</a><a href="#edukasi">Edukasi</a><a href="#profil">Profil &amp; Akun</a></nav>
+    <div class="aksi-navbar">
       <details class="dropdown">
         <summary aria-label="Notifikasi"><svg class="ikon"><use href="#i-bell"/></svg><span class="titik">1</span></summary>
         <div class="dropdown-isi"><b class="dropdown-judul">Notifikasi</b><div>Pendaftaran bantuan benih lele dibuka sampai 30 Des<small>Hari ini</small></div></div>
@@ -33,17 +48,156 @@
         <summary><span class="avatar">D</span>Dewi</summary>
         <div class="dropdown-isi sempit"><div class="abu">Masyarakat</div><a href="masyarakat-profil.html">Profil</a><a href="login.html">Keluar</a></div>
       </details>
-    </header>
+    </div>
+  </header>
 
-    <main class="konten">
-<div class="banner"><img src="images/ikan.jpg" alt="Hasil panen ikan lele"><div class="banner-teks"><h1>Halo, Dewi</h1><p>Informasi budidaya lele di Kecamatan Bojongsoang. Hanya informasi publik yang ditampilkan.</p></div></div><div class="statistik"><div class="kartu"><span>Peternak Terdaftar</span><b>128</b><small></small></div><div class="kartu"><span>Kolam Aktif</span><b>246</b><small></small></div><div class="kartu"><span>Populasi Ikan</span><b>485.000</b><small></small></div><div class="kartu"><span>Produksi Panen</span><b>32,5 ton</b><small></small></div></div><div class="dua-kolom"><div class="card grafik">
-<input type="radio" class="pilih pilih-harian" name="m-panen" id="m-panen-harian"><input type="radio" class="pilih pilih-mingguan" name="m-panen" id="m-panen-mingguan"><input type="radio" class="pilih pilih-bulanan" name="m-panen" id="m-panen-bulanan" checked>
-<div class="grafik-atas"><h3>Hasil panen wilayah</h3><div class="filter-periode"><label class="l-harian" for="m-panen-harian">Harian</label><label class="l-mingguan" for="m-panen-mingguan">Mingguan</label><label class="l-bulanan" for="m-panen-bulanan">Bulanan</label></div></div>
+  <main>
+    <!-- Dashboard + Pengumuman -->
+    <section id="dashboard">
+    <div class="banner"><img src="images/ikan.jpg" alt="Hasil panen ikan lele"><div class="banner-teks"><h1>Halo, Dewi</h1><p>Informasi budidaya lele di Kecamatan Bojongsoang. Hanya informasi publik yang ditampilkan.</p></div></div>
+    <div class="card">
+      <h3>Pengumuman Penting</h3>
+      <p class="baris-info"><span class="badge bad">Penting</span><b>Bantuan benih lele 10.000 ekor</b><br><span class="abu">Pendaftaran dibuka sampai 30 Desember 2026 untuk peternak baru. Siapkan KTP dan data kolam.</span></p>
+      <p class="baris-info"><span class="badge warn">Pelatihan</span><b>Pelatihan pengelolaan kualitas air</b><br><span class="abu">22 Desember 2026, Balai Kecamatan Bojongsoang. Terbuka untuk umum.</span></p>
+      <p class="baris-info"><span class="badge ok">Imbauan</span><b>Waspada perubahan cuaca musim hujan</b><br><span class="abu">Cek suhu dan kekeruhan air kolam secara rutin, dan siapkan penampungan air hujan agar pH tidak anjlok.</span></p>
+      <p class="catatan">Data simulasi, bukan data resmi.</p>
+    </div>
+    </section>
+
+    <!-- Informasi Wilayah -->
+    <section id="wilayah">
+    <div class="judul-halaman"><div><h2>Informasi Wilayah</h2></div></div>
+    <p class="sub">Gambaran budidaya lele di Kecamatan Bojongsoang, Kabupaten Bandung. Hanya informasi publik yang ditampilkan.</p>
+
+    <div class="statistik"><div class="kartu"><span>Peternak Terdaftar</span><b>128</b><small></small></div><div class="kartu"><span>Kolam Aktif</span><b>246</b><small></small></div><div class="kartu"><span>Populasi Ikan</span><b>485.000</b><small></small></div><div class="kartu"><span>Produksi Panen</span><b>32,5 ton</b><small></small></div><div class="kartu"><span>Wilayah Terdaftar</span><b>8</b><small></small></div></div>
+
+    <div class="dua-kolom">
+      <div class="card grafik">
+<input type="radio" class="pilih pilih-harian" name="w-panen" id="w-panen-harian"><input type="radio" class="pilih pilih-mingguan" name="w-panen" id="w-panen-mingguan"><input type="radio" class="pilih pilih-bulanan" name="w-panen" id="w-panen-bulanan" checked>
+<div class="grafik-atas"><h3>Hasil panen wilayah</h3><div class="filter-periode"><label class="l-harian" for="w-panen-harian">Harian</label><label class="l-mingguan" for="w-panen-mingguan">Mingguan</label><label class="l-bulanan" for="w-panen-bulanan">Bulanan</label></div></div>
 <div class="set set-harian"><p class="keterangan">Periode aktif: Harian · 7 hari terakhir (10-16 Des 2026) · satuan: kg</p><div class="batang-baris"><div class="kolom"><div class="area"><div class="batang" style="--tinggi:82%"><span>975</span></div></div><div class="label">10/12</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:95%"><span>1.137</span></div></div><div class="label">11/12</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:86%"><span>1.029</span></div></div><div class="label">12/12</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:100%"><span>1.191</span></div></div><div class="label">13/12</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:91%"><span>1.083</span></div></div><div class="label">14/12</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:77%"><span>921</span></div></div><div class="label">15/12</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:91%"><span>1.083</span></div></div><div class="label">16/12</div></div></div></div><div class="set set-mingguan"><p class="keterangan">Periode aktif: Mingguan · 8 minggu terakhir · satuan: kg</p><div class="batang-baris"><div class="kolom"><div class="area"><div class="batang" style="--tinggi:76%"><span>6.065</span></div></div><div class="label">Mgg 1</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:81%"><span>6.444</span></div></div><div class="label">Mgg 2</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:86%"><span>6.823</span></div></div><div class="label">Mgg 3</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:90%"><span>7.202</span></div></div><div class="label">Mgg 4</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:86%"><span>6.823</span></div></div><div class="label">Mgg 5</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:95%"><span>7.581</span></div></div><div class="label">Mgg 6</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:100%"><span>7.960</span></div></div><div class="label">Mgg 7</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:95%"><span>7.581</span></div></div><div class="label">Mgg 8</div></div></div></div><div class="set set-bulanan"><p class="keterangan">Periode aktif: Bulanan · Jun-Des 2026 · satuan: kg</p><div class="batang-baris"><div class="kolom"><div class="area"><div class="batang" style="--tinggi:67%"><span>22.743</span></div></div><div class="label">Jun</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:74%"><span>25.342</span></div></div><div class="label">Jul</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:81%"><span>27.616</span></div></div><div class="label">Agu</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:86%"><span>29.241</span></div></div><div class="label">Sep</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:90%"><span>30.866</span></div></div><div class="label">Okt</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:95%"><span>32.490</span></div></div><div class="label">Nov</div></div><div class="kolom"><div class="area"><div class="batang" style="--tinggi:100%"><span>34.114</span></div></div><div class="label">Des</div></div></div></div>
-</div><div class="card"><h3>Pengumuman terbaru</h3><p class="baris-info"><b>Bantuan benih lele 10.000 ekor</b><br><span class="abu">Pendaftaran dibuka sampai 30 Desember untuk peternak baru.</span></p><p class="baris-info"><b>Pelatihan pengelolaan kualitas air</b><br><span class="abu">22 Desember, Balai Kecamatan Bojongsoang.</span></p></div></div>
-    </main>
-  </div>
-</div>
+      </div>
 
+      <div class="card"><h3>Produktivitas per kelurahan</h3><div class="tabel-bungkus"><table><thead><tr><th>Kelurahan</th><th>Kolam Aktif</th><th>Produksi</th><th>Level</th></tr></thead>
+<tbody>
+<tr><td>Bojongsari</td><td>62</td><td>8,1 t</td><td><span class="badge ok">Tinggi</span></td></tr>
+<tr><td>Lengkong</td><td>55</td><td>7,4 t</td><td><span class="badge ok">Tinggi</span></td></tr>
+<tr><td>Cangkuang</td><td>48</td><td>6,8 t</td><td><span class="badge warn">Sedang</span></td></tr>
+<tr><td>Buahbatu</td><td>44</td><td>5,2 t</td><td><span class="badge warn">Sedang</span></td></tr>
+<tr><td>Tegalluar</td><td>37</td><td>3,9 t</td><td><span class="badge bad">Rendah</span></td></tr>
+</tbody></table></div></div>
+    </div>
+
+    <div class="card"><h3>Hasil panen tersedia</h3><div class="tabel-bungkus"><table><thead><tr><th>Peternak</th><th>Lokasi</th><th>Estimasi (ekor)</th><th>Berat (kg)</th><th>Ketersediaan</th><th>Diperbarui</th></tr></thead>
+<tbody>
+<tr><td>Pak Ahmad</td><td>Bojongsari</td><td>10.500</td><td>1.170</td><td><span class="badge ok">Tersedia</span></td><td>11 Des 2026</td></tr>
+<tr><td>Bu Siti</td><td>Bojongsari</td><td>8.000</td><td>890</td><td><span class="badge ok">Tersedia</span></td><td>8 Des 2026</td></tr>
+<tr><td>Pak Budi</td><td>Lengkong</td><td>13.000</td><td>1.440</td><td><span class="badge ok">Tersedia</span></td><td>6 Des 2026</td></tr>
+</tbody></table></div></div>
+    <p class="abu">Data simulasi, bukan data resmi.</p>
+    </section>
+
+    <!-- Edukasi -->
+    <section id="edukasi">
+    <div class="judul-halaman"><div><h2>Edukasi Budidaya Lele</h2></div></div>
+    <p class="sub">Panduan singkat beternak lele untuk masyarakat. Klik judul artikel untuk membaca.</p>
+
+    <div class="statistik">
+      <div class="kartu"><span>Suhu air ideal</span><b>25-30 &deg;C</b><small>Cek tiap pagi dan sore</small></div>
+      <div class="kartu"><span>pH air</span><b>6,5-8</b><small>Ukur secara berkala</small></div>
+      <div class="kartu"><span>Pemberian pakan</span><b>2-3x / hari</b><small>Sesuai bobot ikan</small></div>
+      <div class="kartu"><span>Lama pemeliharaan</span><b>&plusmn; 2,5-3 bulan</b><small>Sampai ukuran konsumsi</small></div>
+    </div>
+
+    <div class="dua-kolom">
+      <div class="card"><h3>Persiapan dan benih</h3>
+        <details class="artikel" open><summary>Memilih lokasi dan jenis kolam</summary><p>Pilih lokasi yang dekat sumber air bersih dan mudah dijangkau. Kolam bisa berupa kolam tanah, terpal, beton, atau bioflok. Sesuaikan dengan modal dan lahan yang tersedia.</p></details>
+        <details class="artikel"><summary>Persiapan kolam</summary><p>Bersihkan dan keringkan kolam, perbaiki kebocoran, lalu isi air setinggi 80-100 cm. Diamkan 3-7 hari agar kondisi air stabil sebelum benih ditebar.</p></details>
+        <details class="artikel"><summary>Memilih benih yang baik</summary><p>Pilih benih seragam ukurannya, lincah, tidak cacat, dan tidak berlendir berlebihan. Beli dari pembenih terpercaya, lalu adaptasikan benih dengan suhu air kolam sebelum ditebar.</p></details>
+        <details class="artikel"><summary>Menebar benih</summary><p>Tebar benih pada pagi atau sore hari saat suhu tidak panas. Jaga kepadatan tebar sesuai ukuran kolam dan sistem yang dipakai agar ikan tidak stres.</p></details>
+      </div>
+
+      <div class="card"><h3>Pakan dan kualitas air</h3>
+        <details class="artikel" open><summary>Manajemen pemberian pakan</summary><p>Beri pakan 2-3 kali sehari dengan jumlah sesuai bobot ikan. Hentikan jika masih ada sisa pakan mengambang, dan kurangi porsi saat nafsu makan turun atau cuaca ekstrem.</p></details>
+        <details class="artikel"><summary>Memilih pakan</summary><p>Gunakan pakan yang sesuai ukuran mulut ikan. Benih membutuhkan pakan berprotein lebih tinggi dan berukuran kecil, lalu ukurannya ditingkatkan seiring pertumbuhan ikan.</p></details>
+        <details class="artikel"><summary>Pengelolaan kualitas air</summary><p>Ukur suhu dan pH secara berkala. Ganti sebagian air bila berbau atau keruh, dan perhatikan oksigen terlarut agar ikan tidak sering megap-megap di permukaan.</p></details>
+        <details class="artikel"><summary>Menghadapi musim hujan</summary><p>Hujan deras dapat menurunkan suhu dan pH air. Periksa kondisi air lebih sering, kurangi pakan bila ikan kurang aktif, dan pastikan aliran air keluar tidak tersumbat.</p></details>
+      </div>
+
+      <div class="card"><h3>Kesehatan ikan</h3>
+        <details class="artikel" open><summary>Pencegahan penyakit</summary><p>Jaga kebersihan kolam, hindari kepadatan berlebih, dan jangan memberi pakan berlebihan. Air yang bersih dan ikan yang tidak stres lebih tahan terhadap penyakit.</p></details>
+        <details class="artikel"><summary>Mengenali gejala sakit</summary><p>Waspadai ikan yang lesu, nafsu makan hilang, muncul luka atau bintik putih, atau berenang tidak normal. Pisahkan ikan sakit dan segera minta saran penyuluh perikanan.</p></details>
+        <details class="artikel"><summary>Menjaga kebersihan peralatan</summary><p>Cuci jaring, ember, dan peralatan lain setelah dipakai, terutama bila dipinjam atau digunakan di banyak kolam, agar penyakit tidak menyebar.</p></details>
+      </div>
+
+      <div class="card"><h3>Panen dan pemasaran</h3>
+        <details class="artikel" open><summary>Teknik panen yang baik</summary><p>Panen saat ukuran sesuai permintaan pasar. Puasakan ikan sebelum panen, lakukan dengan hati-hati agar ikan tidak stres atau luka, lalu catat berat hasil panen.</p></details>
+        <details class="artikel"><summary>Penanganan setelah panen</summary><p>Jaga ikan tetap segar dengan air bersih dan wadah yang cukup lapang. Kirim ke pembeli secepat mungkin, terutama pada cuaca panas.</p></details>
+        <details class="artikel"><summary>Mencari pembeli</summary><p>Manfaatkan informasi hasil panen tersedia di halaman Informasi Wilayah untuk melihat peternak lokal. Kamu juga bisa menjalin kerja sama dengan warung makan atau pengepul sekitar.</p></details>
+      </div>
+    </div>
+    </section>
+
+    <!-- Profil & Akun -->
+    <section id="profil">
+    <div class="judul-halaman"><div><h2>Profil &amp; Akun</h2></div></div>
+    <p class="sub">Kelola data diri dan keamanan akun kamu.</p>
+
+    <div class="dua-kolom">
+      <div class="card">
+        <h3>Data diri</h3>
+        <div class="profil-atas"><span class="avatar avatar-besar">D</span><div><b>Dewi</b><div class="abu">Masyarakat</div></div></div>
+        <dl class="daftar-data">
+          <dt>Nama lengkap</dt><dd>Dewi</dd>
+          <dt>Peran</dt><dd><span class="badge ok">Masyarakat</span></dd>
+          <dt>Email</dt><dd>dewi@email.com</dd>
+          <dt>No. telepon</dt><dd>0812-3456-7890</dd>
+          <dt>Kecamatan</dt><dd>Bojongsoang</dd>
+          <dt>Kelurahan</dt><dd>Bojongsari</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>Ubah data diri</h3>
+        <form action="#">
+          <div class="isian"><label for="p-nama">Nama lengkap</label><input id="p-nama" type="text" value="Dewi"></div>
+          <div class="isian"><label for="p-email">Email</label><input id="p-email" type="email" value="dewi@email.com"></div>
+          <div class="isian"><label for="p-telp">No. telepon</label><input id="p-telp" type="tel" value="0812-3456-7890"></div>
+          <div class="isian"><label for="p-kel">Kelurahan</label>
+            <select id="p-kel"><option selected>Bojongsari</option><option>Lengkong</option><option>Cangkuang</option><option>Buahbatu</option><option>Tegalluar</option></select></div>
+          <div class="modal-tombol"><button class="btn" type="submit">Simpan perubahan</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="dua-kolom">
+      <div class="card">
+        <h3>Ubah kata sandi</h3>
+        <form action="#">
+          <div class="isian"><label for="p-lama">Kata sandi lama</label><input id="p-lama" type="password" autocomplete="current-password"></div>
+          <div class="isian"><label for="p-baru">Kata sandi baru</label><input id="p-baru" type="password" autocomplete="new-password"></div>
+          <div class="isian"><label for="p-ulang">Ulangi kata sandi baru</label><input id="p-ulang" type="password" autocomplete="new-password"></div>
+          <div class="modal-tombol"><button class="btn" type="submit">Perbarui kata sandi</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Akun</h3>
+        <p class="baris-info"><b>Keluar dari akun</b><br><span class="abu">Akhiri sesi kamu di perangkat ini.</span></p>
+        <div class="tombol-baris" style="margin-top:12px"><a class="btn merah" href="login.html">Keluar</a></div>
+        <p class="catatan">Data pada halaman ini hanya contoh tampilan.</p>
+      </div>
+    </div>
+    </section>
+  </main>
+
+  <!-- Footer (sama dengan dashboard utama) -->
+  <footer class="footer">
+    <div><b>Sobat-Lele</b>Sistem Informasi Monitoring Produktivitas Budidaya Ikan Lele. Kecamatan Bojongsoang, Kabupaten Bandung.</div>
+    <div><b>Navigasi</b>Beranda<br>Data Produktivitas<br>Edukasi</div>
+    <div><b>Kontak</b>info@sobatlele.id<br>Kebijakan Privasi</div>
+  </footer>
+
+</div>
 </body>
 </html>

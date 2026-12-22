@@ -9,6 +9,7 @@
    11. Navbar role Ketua Komunitas
    12. Halaman role Masyarakat
    13. Navbar role Peternak dan halaman Peternak
+   14. Halaman Manajemen Kolam (gabungan Jumlah Ikan)
    ===================================================== */
 
 /* ---------- 1. Warna dan dasar ---------- */
@@ -248,7 +249,7 @@ tbody tr:hover td { background: #FAFCFA; }
 }
 
 /* ---------- 13. Navbar role Peternak dan halaman Peternak ---------- */
-/* Memakai gaya .navbar (bagian 3), sama seperti role Ketua. Ada 8 menu, jadi huruf dan jarak dikecilkan
+/* Memakai gaya .navbar (bagian 3), sama seperti role Ketua. Ada 7 menu, jadi huruf dan jarak dikecilkan
    sedikit dan menu berubah jadi tombol menu (hamburger) pada layar di bawah 1280px. */
 .navbar-peternak { gap: 16px; padding: 14px 3%; z-index: 20; }
 .navbar-peternak nav { gap: 14px; min-width: 0; font-size: 13px; }
@@ -276,3 +277,8 @@ tbody tr:hover td { background: #FAFCFA; }
 #tab-sakit:checked ~ .isi-sakit, #tab-mati:checked ~ .isi-mati { display: block; }
 #tab-sakit:checked ~ .tab-judul label[for="tab-sakit"], #tab-mati:checked ~ .tab-judul label[for="tab-mati"] { color: var(--hijau); border-color: var(--hijau); }
 #tab-sakit:focus-visible ~ .tab-judul label[for="tab-sakit"], #tab-mati:focus-visible ~ .tab-judul label[for="tab-mati"] { outline: 2px solid var(--hijau); }
+
+/* ---------- 14. Halaman Manajemen Kolam (gabungan Jumlah Ikan) ---------- */
+/* Delapan kartu ringkasan dibagi rata menjadi dua baris berisi empat kartu */
+.statistik-8 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .statistik-8 { grid-template-columns: repeat(2, 1fr); } }

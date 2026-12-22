@@ -8,6 +8,7 @@
    9. Responsif              10. Tab dan filter halaman dashboard
    11. Navbar role Ketua Komunitas
    12. Halaman role Masyarakat
+   13. Navbar role Peternak dan halaman Peternak
    ===================================================== */
 
 /* ---------- 1. Warna dan dasar ---------- */
@@ -245,3 +246,33 @@ tbody tr:hover td { background: #FAFCFA; }
   .halaman-masy .navbar { flex-wrap: wrap; gap: 10px 16px; }
   .halaman-masy .navbar nav { display: flex; order: 3; flex-basis: 100%; gap: 18px; overflow-x: auto; padding-bottom: 4px; }
 }
+
+/* ---------- 13. Navbar role Peternak dan halaman Peternak ---------- */
+/* Memakai gaya .navbar (bagian 3), sama seperti role Ketua. Ada 8 menu, jadi huruf dan jarak dikecilkan
+   sedikit dan menu berubah jadi tombol menu (hamburger) pada layar di bawah 1280px. */
+.navbar-peternak { gap: 16px; padding: 14px 3%; z-index: 20; }
+.navbar-peternak nav { gap: 14px; min-width: 0; font-size: 13px; }
+.navbar-peternak nav a { white-space: nowrap; }
+.navbar-peternak .tombol-menu { display: none; }
+@media (max-width: 1280px) {
+  .navbar-peternak { flex-wrap: wrap; gap: 12px; padding: 12px 14px; }
+  .navbar-peternak .tombol-menu { display: grid; }
+  .navbar-peternak .logo { margin-right: auto; }
+  /* Menu turun sebagai daftar di bawah bar saat tombol menu dicentang */
+  .navbar-peternak nav { display: none; order: 10; flex: 1 0 100%; flex-direction: column; gap: 2px; font-size: 14px; }
+  #buka-menu:checked ~ .navbar-peternak nav { display: flex; }
+  .navbar-peternak nav a { padding: 10px 12px; border-radius: 10px; }
+  .navbar-peternak nav a:hover { background: var(--hijau-muda); }
+}
+
+/* Halaman Pemberian Pakan: ringkasan stok dan tabel riwayat */
+.stok-pakan { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.stok-pakan b { font-size: 32px; color: var(--hijau); }
+.stok-pakan span { color: var(--teks-abu); }
+.tabel-pakan th:nth-child(4), .tabel-pakan td:nth-child(4) { text-align: right; padding-right: 24px; font-weight: 600; }
+
+/* Tab Ikan Sakit / Ikan Mati (halaman Kesehatan & Kematian Ikan) */
+.tab-isi { display: none; }
+#tab-sakit:checked ~ .isi-sakit, #tab-mati:checked ~ .isi-mati { display: block; }
+#tab-sakit:checked ~ .tab-judul label[for="tab-sakit"], #tab-mati:checked ~ .tab-judul label[for="tab-mati"] { color: var(--hijau); border-color: var(--hijau); }
+#tab-sakit:focus-visible ~ .tab-judul label[for="tab-sakit"], #tab-mati:focus-visible ~ .tab-judul label[for="tab-mati"] { outline: 2px solid var(--hijau); }

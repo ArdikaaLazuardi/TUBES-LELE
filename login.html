@@ -24,12 +24,25 @@
 <form class="form-masuk" action="#">
   <div class="isian"><label>Email</label><input type="text" placeholder="nama@email.com"></div><div class="isian"><label>Kata sandi</label><input type="password" placeholder=""></div>
   <p class="abu" style="margin-bottom:8px">Pilih role untuk membuka tampilan dashboard:</p>
-  <div class="tombol-role"><a class="btn" href="peternak-dashboard.html">Masuk sebagai Peternak</a><a class="btn putih" href="ketua-dashboard.html">Masuk sebagai Ketua Komunitas</a><a class="btn putih" href="masyarakat-dashboard.html">Masuk sebagai Masyarakat</a></div>
+  <div class="tombol-role"><a class="btn" href="peternak-dashboard.html">Masuk sebagai Peternak</a><a class="btn putih" href="admin-dashboard.html">Masuk sebagai Admin</a></div>
   <div class="akun-demo">Ini tampilan antarmuka. Belum ada proses login; tombol role hanya membuka dashboard contoh.</div>
 </form>
 <form class="form-daftar" action="#">
-  <div class="isian"><label>Nama lengkap</label><input type="text" placeholder=""></div><div class="isian"><label>Email</label><input type="text" placeholder="nama@email.com"></div><div class="isian"><label>Kata sandi</label><input type="password" placeholder=""></div><div class="isian"><label>Daftar sebagai</label><select><option>Peternak</option><option>Masyarakat</option></select></div><div class="isian"><label>Komunitas (khusus peternak)</label><select><option>Lele Makmur</option><option>Lele Sejahtera</option></select></div>
-  <button class="btn" type="button" style="width:100%">Daftar</button>
+  <!-- Pilihan peran memakai radio (CSS murni, tanpa JavaScript): bagian form yang tampil mengikuti peran -->
+  <input type="radio" class="pilih" name="daftar-role" id="role-peternak" checked>
+  <input type="radio" class="pilih" name="daftar-role" id="role-admin">
+  <div class="isian"><label>Daftar sebagai</label><div class="filter-periode pilih-role"><label class="c-peternak" for="role-peternak">Peternak</label><label class="c-admin" for="role-admin">Admin</label></div></div>
+  <div class="isian"><label>Nama lengkap</label><input type="text" placeholder=""></div><div class="isian"><label>Email</label><input type="text" placeholder="nama@email.com"></div><div class="isian"><label>Kata sandi</label><input type="password" placeholder=""></div>
+  <div class="bagian-peternak">
+    <div class="isian"><label>Komunitas</label><select><option>Lele Makmur</option><option>Lele Sejahtera</option></select><p class="catatan">Pilihan komunitas berasal dari komunitas yang didaftarkan oleh Admin.</p></div>
+    <button class="btn" type="button" style="width:100%">Daftar sebagai Peternak</button>
+  </div>
+  <div class="bagian-admin">
+    <h3>Data komunitas</h3>
+    <div class="isian"><label>Nama komunitas</label><input type="text" placeholder="Contoh: Lele Makmur"></div><div class="isian"><label>Wilayah</label><input type="text" placeholder="Contoh: Kecamatan Bojongsoang"></div><div class="isian"><label>Deskripsi singkat (opsional)</label><textarea rows="3" placeholder=""></textarea></div>
+    <p class="catatan">Setelah terdaftar, komunitas ini tampil di pilihan Komunitas pada form pendaftaran peternak.</p>
+    <button class="btn" type="button" style="width:100%">Daftar dan daftarkan komunitas</button>
+  </div>
 </form></div></section>
 </main>
 

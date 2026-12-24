@@ -6,10 +6,10 @@
    5. Card, statistik, tabel 6. Grafik batang + filter periode
    7. Progres dan gambar     8. Modal (:target) dan dropdown (details)
    9. Responsif              10. Tab dan filter halaman dashboard
-   11. Navbar role Ketua Komunitas
-   12. Halaman role Masyarakat
-   13. Navbar role Peternak dan halaman Peternak
-   14. Halaman Manajemen Kolam (gabungan Jumlah Ikan)
+   11. Navbar role Admin
+   12. Navbar role Peternak dan halaman Peternak
+   13. Halaman Manajemen Kolam (gabungan Jumlah Ikan)
+   14. Form pendaftaran: pilihan peran Peternak / Admin
    ===================================================== */
 
 /* ---------- 1. Warna dan dasar ---------- */
@@ -213,43 +213,26 @@ tbody tr:hover td { background: #FAFCFA; }
 #f-ditolak:checked ~ .daftar-laporan .kosong { display: block; }
 .pilih:focus-visible ~ .card .filter-periode { outline: 2px solid var(--hijau); }
 
-/* ---------- 11. Navbar role Ketua Komunitas ---------- */
+/* ---------- 11. Navbar role Admin ---------- */
 /* Memakai gaya .navbar halaman publik (bagian 3); di sini hanya penyesuaian */
-.navbar-ketua { gap: 18px; padding: 14px 3%; z-index: 20; }
-.navbar-ketua nav { gap: 18px; min-width: 0; }
-.navbar-ketua nav a { white-space: nowrap; }
-.navbar-ketua .tombol-menu { display: none; }
+.navbar-admin { gap: 18px; padding: 14px 3%; z-index: 20; }
+.navbar-admin nav { gap: 18px; min-width: 0; }
+.navbar-admin nav a { white-space: nowrap; }
+.navbar-admin .tombol-menu { display: none; }
 .konten-penuh { margin: 0 auto; }
 @media (max-width: 1180px) {
-  .navbar-ketua { flex-wrap: wrap; gap: 12px; padding: 12px 14px; }
-  .navbar-ketua .tombol-menu { display: grid; }
-  .navbar-ketua .logo { margin-right: auto; }
+  .navbar-admin { flex-wrap: wrap; gap: 12px; padding: 12px 14px; }
+  .navbar-admin .tombol-menu { display: grid; }
+  .navbar-admin .logo { margin-right: auto; }
   /* Menu turun sebagai daftar di bawah bar saat tombol menu dicentang */
-  .navbar-ketua nav { display: none; order: 10; flex: 1 0 100%; flex-direction: column; gap: 2px; }
-  #buka-menu:checked ~ .navbar-ketua nav { display: flex; }
-  .navbar-ketua nav a { padding: 10px 12px; border-radius: 10px; }
-  .navbar-ketua nav a:hover { background: var(--hijau-muda); }
+  .navbar-admin nav { display: none; order: 10; flex: 1 0 100%; flex-direction: column; gap: 2px; }
+  #buka-menu:checked ~ .navbar-admin nav { display: flex; }
+  .navbar-admin nav a { padding: 10px 12px; border-radius: 10px; }
+  .navbar-admin nav a:hover { background: var(--hijau-muda); }
 }
 
-/* ---------- 12. Halaman role Masyarakat ---------- */
-/* Memakai gaya .navbar halaman publik (bagian 3); di sini hanya penyesuaian tata letak.
-   Semua aturan dibatasi dengan .halaman-masy supaya halaman role lain tidak terpengaruh. */
-.halaman-masy { display: flex; flex-direction: column; min-height: 100vh; }
-.halaman-masy .navbar nav { flex: 1; }
-.halaman-masy .navbar nav a { white-space: nowrap; }
-.aksi-navbar { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.halaman-masy main { flex: 1; width: 100%; max-width: 1300px; margin: 0 auto; padding: 24px 6%; }
-.halaman-masy .footer { margin-top: 0; }
-.halaman-masy .baris-info:last-child { border-bottom: 0; }
-.halaman-masy .badge { margin-right: 6px; }
-@media (max-width: 900px) {
-  /* Bagian 9 menyembunyikan menu navbar di layar kecil; di halaman Masyarakat menu tetap tampil */
-  .halaman-masy .navbar { flex-wrap: wrap; gap: 10px 16px; }
-  .halaman-masy .navbar nav { display: flex; order: 3; flex-basis: 100%; gap: 18px; overflow-x: auto; padding-bottom: 4px; }
-}
-
-/* ---------- 13. Navbar role Peternak dan halaman Peternak ---------- */
-/* Memakai gaya .navbar (bagian 3), sama seperti role Ketua. Ada 7 menu, jadi huruf dan jarak dikecilkan
+/* ---------- 12. Navbar role Peternak dan halaman Peternak ---------- */
+/* Memakai gaya .navbar (bagian 3), sama seperti role Admin. Ada 7 menu, jadi huruf dan jarak dikecilkan
    sedikit dan menu berubah jadi tombol menu (hamburger) pada layar di bawah 1280px. */
 .navbar-peternak { gap: 16px; padding: 14px 3%; z-index: 20; }
 .navbar-peternak nav { gap: 14px; min-width: 0; font-size: 13px; }
@@ -278,7 +261,14 @@ tbody tr:hover td { background: #FAFCFA; }
 #tab-sakit:checked ~ .tab-judul label[for="tab-sakit"], #tab-mati:checked ~ .tab-judul label[for="tab-mati"] { color: var(--hijau); border-color: var(--hijau); }
 #tab-sakit:focus-visible ~ .tab-judul label[for="tab-sakit"], #tab-mati:focus-visible ~ .tab-judul label[for="tab-mati"] { outline: 2px solid var(--hijau); }
 
-/* ---------- 14. Halaman Manajemen Kolam (gabungan Jumlah Ikan) ---------- */
+/* ---------- 13. Halaman Manajemen Kolam (gabungan Jumlah Ikan) ---------- */
 /* Delapan kartu ringkasan dibagi rata menjadi dua baris berisi empat kartu */
 .statistik-8 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 900px) { .statistik-8 { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- 14. Form pendaftaran: pilihan peran Peternak / Admin ---------- */
+/* Radio disembunyikan (.pilih); label di bagian "Daftar sebagai" menjadi tombol pilihan */
+.bagian-peternak, .bagian-admin { display: none; }
+#role-peternak:checked ~ .bagian-peternak, #role-admin:checked ~ .bagian-admin { display: block; }
+#role-peternak:checked ~ .isian .c-peternak, #role-admin:checked ~ .isian .c-admin { background: var(--hijau); color: #fff; }
+.pilih:focus-visible ~ .isian .pilih-role { outline: 2px solid var(--hijau); }

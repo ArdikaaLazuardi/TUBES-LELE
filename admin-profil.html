@@ -12,23 +12,23 @@
 <!-- Tombol menu untuk layar kecil (checkbox) -->
 <input type="checkbox" id="buka-menu">
 
-<!-- Navbar Ketua Komunitas (gaya sama dengan navbar halaman publik) -->
-<header class="navbar navbar-ketua">
+<!-- Navbar Admin (gaya sama dengan navbar halaman publik) -->
+<header class="navbar navbar-admin">
   <label class="tombol-menu" for="buka-menu" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></label>
   <a class="logo" href="index.html"><svg class="ikon"><use href="#i-fish"/></svg>Sobat-Lele</a>
-  <nav><a href="ketua-dashboard.html">Dashboard</a><a href="ketua-data-peternak.html">Data Peternak</a><a href="ketua-monitoring.html">Monitoring Produktivitas</a><a href="ketua-laporan-sakit-mati.html">Laporan Ikan Sakit dan Mati</a><a href="ketua-profil.html" class="aktif">Profil</a></nav>
+  <nav><a href="admin-dashboard.html">Dashboard</a><a href="admin-data-peternak.html">Data Peternak</a><a href="admin-monitoring.html">Monitoring Produktivitas</a><a href="admin-laporan-sakit-mati.html">Laporan Ikan Sakit dan Mati</a><a href="admin-profil.html" class="aktif">Profil</a></nav>
   <details class="dropdown">
   <summary aria-label="Notifikasi"><svg class="ikon"><use href="#i-bell"/></svg><span class="titik">2</span></summary>
   <div class="dropdown-isi"><b class="dropdown-judul">Notifikasi</b><div>2 laporan menunggu verifikasi<small>Hari ini</small></div><div>Pak Ahmad mengirim laporan ikan sakit Kolam B1<small>Kemarin</small></div></div>
   </details>
   <details class="dropdown profil">
   <summary><span class="avatar">Y</span>Pak Yusuf</summary>
-  <div class="dropdown-isi sempit"><div class="abu">Ketua Komunitas</div><a href="ketua-profil.html">Profil</a><a href="login.html">Keluar</a></div>
+  <div class="dropdown-isi sempit"><div class="abu">Admin</div><a href="admin-profil.html">Profil</a><a href="login.html">Keluar</a></div>
   </details>
 </header>
 
 <main class="konten konten-penuh">
-      <div class="judul-halaman"><div><h1>Profil</h1><p class="remah">Akun Ketua Komunitas</p></div></div>
+      <div class="judul-halaman"><div><h1>Profil</h1><p class="remah">Akun Admin</p></div></div>
 
       <!-- Tab Profil / Riwayat Aktivitas memakai radio (CSS murni, tanpa JavaScript) -->
       <div class="tab-halaman">
@@ -39,7 +39,7 @@
         <div class="card panel panel-profil">
           <h3>Informasi akun</h3>
           <div class="baris-info"><span class="abu">Nama</span><br>Pak Yusuf</div>
-          <div class="baris-info"><span class="abu">Peran</span><br>Ketua Komunitas</div>
+          <div class="baris-info"><span class="abu">Peran</span><br>Admin</div>
           <div class="baris-info"><span class="abu">Komunitas</span><br>Lele Makmur</div>
           <div class="baris-info"><span class="abu">Jumlah peternak</span><br>2 peternak</div>
           <div class="baris-info"><span class="abu">Hak akses</span><br>Hanya data komunitas sendiri</div>
